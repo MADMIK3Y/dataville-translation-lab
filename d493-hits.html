@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Short D493 memory hooks for querying, unit tests, and explaining a finished Python project.">
+  <title>D493 Things That Hit | DataVille</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hits{max-width:900px;margin:auto;padding:24px 22px 70px}
+    .hits h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:22px 0}
+    .hits h2{font-size:1.35rem}
+    .hits p,.hits li,.hits summary{font-size:1rem}
+    .hits a{color:var(--accent)}
+    .hit{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0}
+    .hit code{color:var(--accent)}
+    .hit details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+    .hit summary{cursor:pointer;font-weight:700}
+    .hit .hook{color:var(--accent);font-weight:700}
+    .hits .muted{color:var(--muted)}
+    .hits li{margin:9px 0}
+  </style>
+</head>
+<body>
+<main class="hits">
+  <a href="index.html">Back to Translation Lab</a>
+  <p class="eyebrow">D493 / REVIEW THE SHAKY PARTS</p>
+  <h1>Things that hit.</h1>
+  <p>Quick checkpoints for C6 and the work after it. These are study notes, not a claim that your project or submission is finished.</p>
+
+  <article class="hit">
+    <h2>C6 · Query what you saved</h2>
+    <p class="hook">Read it back from the shelf. Printing the object in your hand proves nothing about the database.</p>
+    <p>After the save, open a fresh session, select the record by its ID, and compare the stored values with the expected location, date, units, and weather aggregates. Format the output so a person can understand it.</p>
+    <details><summary>Can I explain this?</summary><p>What would you see if the INSERT failed but the original Python object still held correct values? Why is a new-session query stronger evidence?</p></details>
+    <p><a href="orm-bridge.html">Walk through the SQLAlchemy bridge</a></p>
+  </article>
+
+  <article class="hit">
+    <h2>D · Three tests with three jobs</h2>
+    <p class="hook">A test is a pressure gauge: make it detect a specific wrong result.</p>
+    <ul>
+      <li>Known sample: check an aggregate with values you can calculate by hand.</li>
+      <li>API boundary: mock a response and verify dates, units, or an error path without relying on live weather.</li>
+      <li>Database boundary: save a record and read it back, ideally in a temporary SQLite database.</li>
+    </ul>
+    <p class="muted">These are useful test designs. The D493 rubric specifically requires three tests in <code>test.py</code> and a clear screenshot showing that all pass.</p>
+    <details><summary>Can I explain this?</summary><p>If the API changes or the internet is down, which tests should still give you useful feedback? What incorrect behavior would each test catch?</p></details>
+  </article>
+
+  <article class="hit">
+    <h2>E–G · Make the work reproducible and explainable</h2>
+    <p class="hook">A working program needs a handoff: setup, evidence, and a live explanation.</p>
+    <p>Describe commands, inputs, and outputs in the README; list external packages with versions in <code>requirements.txt</code>; collect the required Git history, output and test screenshots; package the project; then demonstrate it running and explain the code in the required presentation.</p>
+    <details><summary>Can I explain this?</summary><p>Could a classmate start from the ZIP and README, install what is needed, run the program, and understand why the output is correct?</p></details>
+  </article>
+  <p class="muted">Assessment details follow the D493 Task 1 rubric saved in your course files. Check that rubric when preparing the actual submission.</p>
+</main>
+</body>
+</html>

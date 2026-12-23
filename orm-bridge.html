@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow one sale from a Python object through SQLAlchemy into SQLite and back.">
+  <title>SQLAlchemy Bridge | DataVille</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bridge{max-width:1160px;margin:auto;padding:24px 24px 70px}
+    .bridge a{color:var(--accent)}
+    .bridge h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:22px 0}
+    .bridge p,.bridge label,.bridge button{font-size:1rem}
+    .bridge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .bridge-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+    .bridge-card pre{overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:16px;font-size:.9rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+    .bridge-card h2{font-size:1.25rem;margin:0 0 12px}
+    .bridge-card strong{color:var(--accent)}
+    .steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+    .steps button,.bridge select{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:10px 13px}
+    .steps button[aria-current="step"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+    .bridge select{min-width:230px;max-width:100%;margin-left:10px}
+    .bridge .muted{color:var(--muted)}
+    .bridge .wide{grid-column:1/-1}
+    .bridge table{border-collapse:collapse;width:100%}
+    .bridge th,.bridge td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+    .bridge .table-wrap{overflow-x:auto}
+    @media(max-width:750px){.bridge-grid{grid-template-columns:1fr}.bridge{padding:18px 16px 50px}.bridge select{display:block;margin:8px 0}}
+  </style>
+</head>
+<body>
+<main class="bridge">
+  <a href="index.html">Back to Translation Lab</a>
+  <p class="eyebrow">DATA MODEL → TRANSACTION → QUERY</p>
+  <h1>SQLAlchemy is the bridge.</h1>
+  <p>Pick one sale, then step through how a Python object becomes a SQLite row and comes back as an object. The SQL shown is the matching idea, not a literal dump of SQLAlchemy's generated statements.</p>
+  <label for="sale">Choose a sale:</label><select id="sale"></select>
+  <nav class="steps" aria-label="ORM journey">
+    <button type="button" data-step="0">1. Define the map</button>
+    <button type="button" data-step="1">2. Add to session</button>
+    <button type="button" data-step="2">3. Commit</button>
+    <button type="button" data-step="3">4. Query and verify</button>
+  </nav>
+  <div class="bridge-grid">
+    <section class="bridge-card wide" aria-live="polite">
+      <h2 id="stage-title"></h2>
+      <p id="stage-story"></p>
+      <p><strong>Memory hook:</strong> <span id="stage-hook"></span></p>
+      <p class="muted" id="stage-caution"></p>
+    </section>
+    <section class="bridge-card"><h2>Python / SQLAlchemy</h2><pre><code id="orm-code"></code></pre></section>
+    <section class="bridge-card"><h2>Same intent in SQL</h2><pre><code id="sql-code"></code></pre></section>
+    <section class="bridge-card wide"><h2>What is in SQLite?</h2><div class="table-wrap"><table><thead><tr><th>id</th><th>customer</th><th>amount</th><th>status</th></tr></thead><tbody id="database"></tbody></table></div><p id="state" role="status"></p></section>
+    <section class="bridge-card wide"><h2>Checkpoint</h2><p>Could you explain why <code>session.add()</code> and <code>session.commit()</code> are separate? At step 4, how would you prove the value came from SQLite instead of printing the original Python object?</p><p class="muted">Browser simulation only. No Python, SQLAlchemy, or SQLite runs on this page. Examples use SQLAlchemy 2.x style; install SQLAlchemy before running them in Python. Each step assumes the earlier setup has run.</p><p><a href="d493-hits.html">Review the C6 and testing hit pages</a></p></section>
+  </div>
+</main>
+<script src="orm-bridge.js"></script>
+</body>
+</html>
